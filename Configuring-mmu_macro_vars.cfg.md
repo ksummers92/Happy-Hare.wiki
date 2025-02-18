@@ -188,7 +188,9 @@ To measure directly, it is suggested to install a new, never used, nozzle in you
 
 `variable_pin_park_x_dist` This position is set as a safety buffer so the toolhead will move to this location before cutting instead of directly to the depressor pin. It makes sure the tool head approaches the depressor from the correct direction. The recommended distance is about 5mm.  
 
-`variable_pin_loc_x_compressed` This is the position where the blade is fully depressed and the filament is cut. Set this one carefully. Setting it incorrectly will either lead to filament not being fully cut or causing excessive force on the filament depressor pin.  
+`variable_pin_loc_compressed_xy` This is the position where the blade is fully depressed and the filament is cut. Set this one carefully. Setting it incorrectly will either lead to filament not being fully cut or causing excessive force on the filament depressor pin.
+> [!NOTE] 
+> For the common Stealthburner Filametrix implementation, the y-position of this variable is the same as the y-position of `variable_pin_loc_xy`. For cutters that move in the XY plane (horizontal compared to vertical like Filametrix), it may be beneficial to impose a y-position that differs from `variable_pin_loc_xy` in order to maximize the leverage of the cutter arm.
 
 `variable_rip_length` and `variable_rip_speed` are the distance and speed to move the toolhead away from the depressor to ensure the cutter arm doesn't get stuck. A short and quick move is best here. Recommend something like 1mm at 5mm/s.  
 
